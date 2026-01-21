@@ -141,7 +141,7 @@ const Arthavya = () => {
               size="lg" 
               className="bg-red-600 hover:bg-red-700 text-white border-2 border-red-500 stranger-glow px-8 py-6 text-lg group transition-all duration-300"
             >
-              Register Now 
+              <a href="/Events">Register Now</a>
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Button>
           </motion.div>

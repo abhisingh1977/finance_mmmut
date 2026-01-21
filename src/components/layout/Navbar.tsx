@@ -10,7 +10,7 @@ const navLinks = [
   { href: "/", label: "Arthavya" },
   { href: "/home", label: "Home" },
   { href: "/events", label: "Events" },
-  { href: "/team", label: "Team" },
+  // { href: "/team", label: "Team" },
   { href: "/faculty", label: "Faculty" },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/contact", label: "Contact" },

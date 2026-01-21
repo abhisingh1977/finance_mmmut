@@ -9,18 +9,18 @@ const sponsors = [
   { name: "Rameshwaram Dosa", tier: "Platinum", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947284/Screenshot_2026-01-21_034150_qocwdz.png" },
   { name: "Indian News", tier: "Platinum", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034159_witckw.png" },
   { name: "StockGro", tier: "Platinum", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034258_fldaze.png" },
-  { name: "Arzoo Sweets", tier: "Platinum", logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=100&fit=crop" },
+  { name: "Arzoo Sweets", tier: "Platinum", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947263/Screenshot_2026-01-21_034307_owan3r.png" },
   { name: "Float 24*7", tier: "Gold", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947284/Screenshot_2026-01-21_034125_xjpoud.png" },
   { name: "Acer", tier: "Gold", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034220_ppmsf0.png" },
   { name: "Stock Edge", tier: "Gold", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947294/Screenshot_2026-01-21_034353_hrb0p0.png" },
-  { name: "Niwran Times", tier: "Gold", logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=100&fit=crop" },
-  { name: "Orchid Party Hall", tier: "Gold", logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=100&fit=crop" },
+  { name: "Niwran Times", tier: "Gold", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947263/Screenshot_2026-01-21_034334_r5vpwp.png" },
+  { name: "Orchid Party Hall", tier: "Gold", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947263/Screenshot_2026-01-21_034329_qu5bqo.png" },
   { name: "Farzi Dhaba", tier: "Silver", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034212_zn1k31.png" },
   { name: "Good Day Sweets", tier: "Silver", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034251_dgr9lg.png" },
   { name: "ABYSM", tier: "Silver", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034243_qq6j00.png" },
-  { name: "Bake Brown", tier: "Silver", logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=100&fit=crop" },
+  { name: "Bake Brown", tier: "Silver", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947263/Screenshot_2026-01-21_034324_gqusd9.png" },
   { name: "Crypto Miner India", tier: "Silver", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947262/Screenshot_2026-01-21_034220_ppmsf0.png" },
-  { name: "Bank of India", tier: "Silver", logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=100&fit=crop" },
+  { name: "Bank of India", tier: "Silver", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947261/Screenshot_2026-01-21_034230_gtgxaa.png" },
 ];
 
 const benefits = [
