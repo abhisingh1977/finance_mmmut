@@ -28,32 +28,32 @@ const generateMembers = (count: number, prefix: string) => {
 };
 
 const positionHolders = [
-  { name: "Rahul Sharma", role: "Chairperson", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Priya Verma", role: "Secretary", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Amit Kumar", role: "Treasurer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Sneha Gupta", role: "Vice Secretary", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Vikash Singh", role: "Joint Secretary", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Ananya Mishra", role: "Events Head", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Arjun Reddy", role: "Marketing Head", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Neha Joshi", role: "Tech Head", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Rohit Patel", role: "Content Head", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Kavya Rao", role: "Design Head", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Manish Tiwari", role: "PR Head", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Pooja Singh", role: "Social Media Head", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Sanjay Mehta", role: "Operations Head", image: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Ritu Sharma", role: "Outreach Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Deepak Gupta", role: "Finance Head", image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Pooja Singh", role: "Social Media Head", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Sanjay Mehta", role: "Operations Head", image: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Ritu Sharma", role: "Outreach Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Deepak Gupta", role: "Finance Head", image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Pooja Singh", role: "Social Media Head", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Sanjay Mehta", role: "Operations Head", image: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Ritu Sharma", role: "Outreach Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Deepak Gupta", role: "Finance Head", image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Ritu Sharma", role: "Outreach Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Deepak Gupta", role: "Finance Head", image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Manish Kumar", role: "Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "#", instagram: "#" },
+  { name: "Himanshu Yadav", role: "Vice-Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150407/Picsart_26-01-19_22-10-04-887_-_Himanshu_Yadav_rhtb8f.jpg", linkedin: "#", instagram: "#" },
+  { name: "Chaitanya Raj", role: "Vice-Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768938420/IMG_20251223_153811_-_Chaitanya_Raj_1_wbfuyv.jpg", linkedin: "#", instagram: "#" },
+  { name: "Rojita Gurung", role: "Vice-Chairperosn", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Akarsh Singh", role: "Secretary", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Mansi Upadhyay", role: "Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150397/IMG_20260115_195320_-_MANSI_UPADHYAY_oxfeer.jpg", linkedin: "#", instagram: "#" },
+  { name: "Aman Patel", role: "Secretary", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Harsh Bansal", role: "Secretary", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Arav Prajapati", role: "Vice-Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769165586/1740138088503_-_Arav_Prajapati_dy1j0g.jpg", linkedin: "#", instagram: "#" },
+  { name: "Tanush Hirwani", role: "Vice-Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768938788/8100ec9c-8d3a-4fc7-9fa8-01031a543851_1_-_Tanush_Hirwani_qaouji.jpg", linkedin: "#", instagram: "#" },
+  { name: "Maheek Nand Rai", role: "Vice-Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150378/1000016941_-_Maaheek_Nand_Rai_xv885u.jpg", linkedin: "#", instagram: "#" },
+  { name: "Prashant Sharma", role: "Treasurer", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768937201/IMG-20250822-WA0001_-_Prashant_Sharma_lvxkdk.jpg", linkedin: "#", instagram: "#" },
+  { name: "Akanksha Dubey", role: "Treasurer", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150386/IMG-20250730-WA0041_-_Akanksha_Dubey_goi3wa.jpg", linkedin: "#", instagram: "#" },
+  { name: "Manoj Kannojiya", role: "Treasurer", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Priya Singh", role: "Technical-Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150403/photo_-_Priya_Singh_wzktfy.jpg", linkedin: "#", instagram: "#" },
+  { name: "Vaisnavi Singh", role: "Technical-Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769152104/WhatsApp_Image_2026-01-23_at_12.37.54_PM_xh3wsb.jpg", linkedin: "#", instagram: "#" },
+  { name: "Richa Mishra", role: "Content and Editorial Head", image: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Fatima Zehra", role: "Content and Editorial Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Himanshu Tripathi", role: "Sponsors And PR Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769152581/581724217_18098761081753442_1317926488398266393_n_y0ii4a.jpg", linkedin: "#", instagram: "#" },
+  { name: "Shushant Tiwari", role: "Sponsors and PR Head", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Neha Upadhyay", role: "Management Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769152434/591152381_18304099891252364_2389554466688376296_n_rovgbx.jpg", linkedin: "#", instagram: "#" },
+  { name: "Aditya Singh", role: "Management Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Taukin Alam", role: "Media and Alumni Relation", image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
+  { name: "Abhilasha Mishra", role: "Media and Alumni Relation", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150380/Abhi_-_Abhilasha_Mishra_xqzqih.png", linkedin: "#", instagram: "#" },
 ];
+
 
 
 const teamData = {
@@ -69,6 +69,7 @@ interface TeamMember {
   linkedin: string;
   instagram: string;
 }
+
 
 const TeamCard = ({ member, index }: { member: TeamMember; index: number }) => (
   <motion.div

@@ -45,7 +45,7 @@ const Sponsors = () => {
 
           {/* Platinum Sponsors */}
           <div className="mb-12">
-            <h3 className="text-center text-2xl font-bold mb-6 text-purple">Platinum Sponsors</h3>
+            <h3 className="text-center text-2xl font-bold mb-6 text-purple"></h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
               {sponsors.filter(s => s.tier === 'Platinum').map((sponsor, index) => (
                 <motion.div key={sponsor.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
@@ -65,7 +65,7 @@ const Sponsors = () => {
 
           {/* Gold Sponsors */}
           <div className="mb-12">
-            <h3 className="text-center text-2xl font-bold mb-6 text-gold">Gold Sponsors</h3>
+            <h3 className="text-center text-2xl font-bold mb-6 text-gold"></h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
               {sponsors.filter(s => s.tier === 'Gold').map((sponsor, index) => (
                 <motion.div key={sponsor.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
@@ -85,7 +85,7 @@ const Sponsors = () => {
 
           {/* Silver Sponsors */}
           <div className="mb-20">
-            <h3 className="text-center text-2xl font-bold mb-6 text-muted-foreground">Silver Sponsors</h3>
+            <h3 className="text-center text-2xl font-bold mb-6 text-muted-foreground"></h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {sponsors.filter(s => s.tier === 'Silver').map((sponsor, index) => (
                 <motion.div key={sponsor.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>

@@ -134,7 +134,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Heart className="h-4 w-4 shrink-0 text-primary" />
-                <span>Made by Abhi Aryan</span>
+                <span >Designed and developed by <br /> Abhi Aryan and Abhishek Gautam</span>
               </li>
             </ul>
             <div className=""></div>
