@@ -35,7 +35,7 @@ export const ParticleBackground = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-10 mix-blend-screen">
       {/* Gradient orbs */}
       <motion.div
         className="absolute w-[500px] h-[500px] rounded-full bg-primary/20 blur-[120px]"
