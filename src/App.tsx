@@ -11,7 +11,6 @@ import Team from "./pages/Team";
 import Faculty from "./pages/Faculty";
 import Sponsors from "./pages/Sponsors";
 import Contact from "./pages/Contact";
-import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,7 +30,6 @@ const App = () => (
             <Route path="/faculty" element={<Faculty />} />
             <Route path="/sponsors" element={<Sponsors />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/auth" element={<Auth />} />
             
             <Route path="*" element={<NotFound />} />
           </Routes>

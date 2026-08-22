@@ -1,8 +1,21 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle, Send, Loader2 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+import { sendEmail } from "@/lib/emailService";
 
 const sponsors = [
   { name: "Ganesh Mishthan", tier: "Platinum", logo: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768947293/Screenshot_2026-01-21_034344_xazifu.png" },
@@ -33,6 +46,53 @@ const benefits = [
 ];
 
 const Sponsors = () => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleSponsorSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const name = formData.get("name") as string;
+    const company = formData.get("company") as string;
+    const email = formData.get("email") as string;
+    const phone = formData.get("phone") as string;
+    const tier = formData.get("tier") as string;
+    const message = formData.get("message") as string;
+
+    const result = await sendEmail({
+      name,
+      company,
+      email,
+      phone,
+      tier,
+      subject: `Sponsorship Application from ${company || name}`,
+      message,
+      formType: "Sponsorship",
+    });
+
+    setIsSubmitting(false);
+
+    if (result.success) {
+      toast({
+        title: "Sponsorship Inquiry Sent!",
+        description: result.message || "Thank you for your interest! Our team will get in touch shortly.",
+      });
+      setIsDialogOpen(false);
+      form.reset();
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Submission Error",
+        description: result.message || "Failed to submit request. Please try again.",
+      });
+    }
+  };
+
   return (
     <Layout>
       <section className="section-padding">
@@ -45,7 +105,6 @@ const Sponsors = () => {
 
           {/* Platinum Sponsors */}
           <div className="mb-12">
-            <h3 className="text-center text-2xl font-bold mb-6 text-purple"></h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
               {sponsors.filter(s => s.tier === 'Platinum').map((sponsor, index) => (
                 <motion.div key={sponsor.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
@@ -65,7 +124,6 @@ const Sponsors = () => {
 
           {/* Gold Sponsors */}
           <div className="mb-12">
-            <h3 className="text-center text-2xl font-bold mb-6 text-gold"></h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
               {sponsors.filter(s => s.tier === 'Gold').map((sponsor, index) => (
                 <motion.div key={sponsor.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
@@ -85,7 +143,6 @@ const Sponsors = () => {
 
           {/* Silver Sponsors */}
           <div className="mb-20">
-            <h3 className="text-center text-2xl font-bold mb-6 text-muted-foreground"></h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {sponsors.filter(s => s.tier === 'Silver').map((sponsor, index) => (
                 <motion.div key={sponsor.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }}>
@@ -103,7 +160,7 @@ const Sponsors = () => {
             </div>
           </div>
 
-          {/* Become a Sponsor */}
+          {/* Become a Sponsor Section */}
           <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl gradient-bg p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div className="text-white">
@@ -117,7 +174,77 @@ const Sponsors = () => {
                     </li>
                   ))}
                 </ul>
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90">Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Button>
+
+                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button size="lg" className="bg-white text-primary hover:bg-white/90">
+                      Become a Sponsor <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[500px] bg-card text-foreground">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl font-bold font-display">Become a Sponsor</DialogTitle>
+                      <DialogDescription>
+                        Fill out the details below and our team will get back to you with partnership details.
+                      </DialogDescription>
+                    </DialogHeader>
+
+                    <form onSubmit={handleSponsorSubmit} className="space-y-4 mt-2">
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-medium mb-1">Your Name</label>
+                          <Input name="name" placeholder="John Doe" required />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium mb-1">Company / Organization</label>
+                          <Input name="company" placeholder="Acme Corp" required />
+                        </div>
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-medium mb-1">Email</label>
+                          <Input name="email" type="email" placeholder="john@example.com" required />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium mb-1">Phone Number</label>
+                          <Input name="phone" type="tel" placeholder="+91 9876543210" required />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium mb-1">Sponsorship Tier Preference</label>
+                        <select
+                          name="tier"
+                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <option value="Platinum">Platinum Sponsor</option>
+                          <option value="Gold">Gold Sponsor</option>
+                          <option value="Silver">Silver Sponsor</option>
+                          <option value="Custom">Custom Partnership</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium mb-1">Message / Proposal Details</label>
+                        <Textarea name="message" placeholder="Tell us about your brand goals..." rows={3} required />
+                      </div>
+
+                      <Button type="submit" className="w-full gradient-bg text-white" disabled={isSubmitting}>
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Sending Application...
+                          </>
+                        ) : (
+                          <>
+                            Submit Sponsorship Request <Send className="ml-2 h-4 w-4" />
+                          </>
+                        )}
+                      </Button>
+                    </form>
+                  </DialogContent>
+                </Dialog>
               </div>
               <div className="hidden md:block">
                 <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=400&fit=crop" alt="Partnership" className="rounded-xl" />

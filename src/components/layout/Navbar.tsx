@@ -112,16 +112,6 @@ export function Navbar() {
           {/* Right Side */}
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link to="/auth" className="hidden md:block">
-              <Button variant="outline" size="sm">
-                Login
-              </Button>
-            </Link>
-            <Link to="/auth?mode=signup" className="hidden md:block">
-              <Button size="sm" className="gradient-bg text-white">
-                Join Club
-              </Button>
-            </Link>
 
             {/* Mobile Menu Button */}
             <Button
@@ -164,18 +154,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <div className="flex gap-2 pt-2 border-t border-border mt-2">
-                <Link to="/auth" className="flex-1">
-                  <Button variant="outline" className="w-full">
-                    Login
-                  </Button>
-                </Link>
-                <Link to="/auth?mode=signup" className="flex-1">
-                  <Button className="w-full gradient-bg text-white">
-                    Join Club
-                  </Button>
-                </Link>
-              </div>
             </div>
           </motion.div>
         )}

@@ -31,21 +31,14 @@ const facultyMembers: FacultyMember[] = [
         email: "#",
     },
     {
-        name: "Dr. Bharti Shukla",
+        name: "Dr. Anjali",
         designation: "Assistant Professor",
         role: "Co-ordinator",
-        image: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768949303/bharti_shukla_kvhp5b.jpg",
+        image: "https://res.cloudinay.com/dsvnqnvt7/image/upload/v1768949303/bharti_shukla_kvhp5b.jpg",
         linkedin: "#",
         email: "#",
     },
-    {
-        name: "Er. Bijendra Pushkar",
-        designation: "Assistant Professor",
-        role: "Secretary",
-        image: "https://res.cloudinary.com/dsvnqnvt7/image/upload/v1768949303/bijendra_pushkar_aibc4r.jpg",
-        linkedin: "#",
-        email: "#",
-    },
+    
 ];
 
 const FacultyCard = ({ member, isLarge = false }: { member: FacultyMember; isLarge?: boolean }) => (

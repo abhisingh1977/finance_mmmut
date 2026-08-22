@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Mail, Phone, MapPin } from "lucide-react";
+import { Send, Mail, Phone, MapPin, Loader2 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { sendEmail } from "@/lib/emailService";
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -14,10 +15,38 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    toast({ title: "Message sent!", description: "We'll get back to you soon." });
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const subject = formData.get("subject") as string;
+    const message = formData.get("message") as string;
+
+    const result = await sendEmail({
+      name,
+      email,
+      subject,
+      message,
+      formType: "Contact",
+    });
+
     setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+
+    if (result.success) {
+      toast({
+        title: "Message Sent!",
+        description: result.message || "Thank you for reaching out. We will respond to your email soon.",
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: result.message || "Could not send message. Please try again later.",
+      });
+    }
   };
 
   return (
@@ -27,7 +56,7 @@ const Contact = () => {
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
             <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">Contact</span>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Get in <span className="gradient-text">Touch</span></h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">Have questions? We'd love to hear from you.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">Have questions about our events, workshops, or partnerships? We'd love to hear from you.</p>
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-12">
@@ -64,7 +93,18 @@ const Contact = () => {
                 </div>
                 <div><label className="block text-sm font-medium mb-1.5">Subject</label><Input name="subject" placeholder="How can we help?" required /></div>
                 <div><label className="block text-sm font-medium mb-1.5">Message</label><Textarea name="message" placeholder="Your message..." rows={5} required /></div>
-                <Button type="submit" className="w-full gradient-bg text-white" disabled={isSubmitting}>{isSubmitting ? "Sending..." : <>Send Message <Send className="ml-2 h-4 w-4" /></>}</Button>
+                <Button type="submit" className="w-full gradient-bg text-white" disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message <Send className="ml-2 h-4 w-4" />
+                    </>
+                  )}
+                </Button>
               </form>
             </motion.div>
           </div>

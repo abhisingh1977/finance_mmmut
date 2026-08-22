@@ -27,39 +27,19 @@ const generateMembers = (count: number, prefix: string) => {
   }));
 };
 
-const positionHolders = [
-  { name: "Manish Kumar", role: "Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "https://www.linkedin.com/in/manishkr1784?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", instagram: "#" },
-  { name: "Himanshu Yadav", role: "Vice-Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150407/Picsart_26-01-19_22-10-04-887_-_Himanshu_Yadav_rhtb8f.jpg", linkedin: " https://linkedin.com/in/ himanshu-yadav", instagram: "#" },
-  { name: "Chaitanya Raj", role: "Vice-Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768938420/IMG_20251223_153811_-_Chaitanya_Raj_1_wbfuyv.jpg", linkedin: "https://www.linkedin.com/in/rajchaitanya", instagram: "#" },
-  { name: "Rojita Gurung", role: "Vice-Chairperosn", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Akarsh Singh", role: "Secretary", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Mansi Upadhyay", role: "Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150397/IMG_20260115_195320_-_MANSI_UPADHYAY_oxfeer.jpg", linkedin: "https://www.linkedin.com/in/mansi-upadhyay27?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", instagram: "#" },
-  { name: "Aman Patel", role: "Secretary", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Harsh Bansal", role: "Secretary", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Arav Prajapati", role: "Vice-Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769165586/1740138088503_-_Arav_Prajapati_dy1j0g.jpg", linkedin: "https://www.linkedin.com/in/arav-prajapati-917061250/", instagram: "#" },
-  { name: "Tanush Hirwani", role: "Vice-Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768938788/8100ec9c-8d3a-4fc7-9fa8-01031a543851_1_-_Tanush_Hirwani_qaouji.jpg", linkedin: "https://www.linkedin.com/in/tanush-hirwani-277631294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", instagram: "#" },
-  { name: "Maheek Nand Rai", role: "Vice-Secretary", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150378/1000016941_-_Maaheek_Nand_Rai_xv885u.jpg", linkedin: "https://www.linkedin.com/in/maaheek-nand-rai-8856382b3?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", instagram: "#" },
-  { name: "Prashant Sharma", role: "Treasurer", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768937201/IMG-20250822-WA0001_-_Prashant_Sharma_lvxkdk.jpg", linkedin: "https://www.linkedin.com/in/prashant-sharma-311461256?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", instagram: "#" },
-  { name: "Akanksha Dubey", role: "Treasurer", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150386/IMG-20250730-WA0041_-_Akanksha_Dubey_goi3wa.jpg", linkedin: "#", instagram: "#" },
-  { name: "Manoj Kannojiya", role: "Treasurer", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Priya Singh", role: "Technical-Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150403/photo_-_Priya_Singh_wzktfy.jpg", linkedin: "https://www.linkedin.com/in/priya-s-1b2329259", instagram: "#" },
-  { name: "Vaisnavi Singh", role: "Technical-Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769152104/WhatsApp_Image_2026-01-23_at_12.37.54_PM_xh3wsb.jpg", linkedin: "#", instagram: "#" },
-  { name: "Richa Mishra", role: "Content and Editorial Head", image: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Fatima Zehra", role: "Content and Editorial Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Himanshu Tripathi", role: "Sponsors And PR Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769152581/581724217_18098761081753442_1317926488398266393_n_y0ii4a.jpg", linkedin: "#", instagram: "#" },
-  { name: "Shushant Tiwari", role: "Sponsors and PR Head", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Neha Upadhyay", role: "Management Head", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769152434/591152381_18304099891252364_2389554466688376296_n_rovgbx.jpg", linkedin: "#", instagram: "#" },
-  { name: "Aditya Singh", role: "Management Head", image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Taukin Alam", role: "Media and Alumni Relation", image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
-  { name: "Abhilasha Mishra", role: "Media and Alumni Relation", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150380/Abhi_-_Abhilasha_Mishra_xqzqih.png", linkedin: "https://www.linkedin.com/in/abhilasha-mishra-1a033a348", instagram: "#" },
+const chairperson = [
+  { name: "Amit Kumar", role: "Chairperson 2026-27", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "https://www.linkedin.com/in/manishkr1784?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", instagram: "#" },
+  { name: "Manish Kumar", role: "Chairperson 2025-26", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: " https://linkedin.com/in/ himanshu-yadav", instagram: "#" },
+  { name: "Yash raj", role: "Chairperson 2024-25", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768938420/IMG_20251223_153811_-_Chaitanya_Raj_1_wbfuyv.jpg", linkedin: "https://www.linkedin.com/in/rajchaitanya", instagram: "#" },
+
 ];
 
 
 
 const teamData = {
-  "final-year": {
+  "2023": {
     label: "Final Year", members: [
-      { name: "Manish Kumar", role: "Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "#", instagram: "#" },
+      { name: "Amit Singh", role: "Chairperson 26-27", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "#", instagram: "#" },
       { name: "Himanshu Yadav", role: "Vice-Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150407/Picsart_26-01-19_22-10-04-887_-_Himanshu_Yadav_rhtb8f.jpg", linkedin: "#", instagram: "#" },
       { name: "Chaitanya Raj", role: "Vice-Chairperson", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1768938420/IMG_20251223_153811_-_Chaitanya_Raj_1_wbfuyv.jpg", linkedin: "#", instagram: "#" },
       { name: "Rojita Gurung", role: "Vice-Chairperosn", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face", linkedin: "#", instagram: "#" },
@@ -86,7 +66,7 @@ const teamData = {
 
     ]
   },
-  "third-year": {
+  "2024": {
     label: "Third Year", members: [
       { name: "Garima Yadav ", role: "Senior Executive Member", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769201927/IMG_0660_-_Garima_Yadav_c17aaf.jpg", linkedin: "https://www.linkedin.com/in/garima-yadav-52117a24b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" },
       { name: "Sachin Kumar", role: "Senior Executive Member", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150388/IMG-20260120-WA0000_-_Sachin_Kumar_sv5nac.jpg", linkedin: "https://www.linkedin.com/in/sachin-kumar-a704643a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" },
@@ -100,7 +80,7 @@ const teamData = {
 
     ]
   },
-  "sophomore-year": {
+  "2025": {
     label: "Sophomore Year", members: [
       { name: "Abhi Aryan", role: "Executive Mmber", image: "htmtps://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "https://www.linkedin.com/in/abhi-aryan-7176b3327/" },
       { name: "Abhishek Gautam", role: "Executive Mmber", image: "htmtps://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "https://www.linkedin.com/in/abhishek-gautam-68149a256/" },
@@ -131,8 +111,6 @@ const teamData = {
       { name: "Tarun Gupta", role: "Executive Mmber", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150407/Screenshot_2025-03-20-22-37-43-19_40deb401b9ffe8e1df2f1cc5ba480b12_-_TARUN_GUPTA_y3hhef.jpg", linkedin: "#" },
       { name: "Trayambak Tiwari", role: "Executive Mmber", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150401/IMG_2735_-_Trayambak_rjggyu.jpg", linkedin: "#", instagram: "#" },
       { name: "Utkarsh Sahu", role: "Executive Mmber", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150397/IMG_20260121_000157_-_Utkarsh_Sahu_huldp6.jpg", linkedin: "www.linkedin.com/in/ utkarsh-sahu-46b593273" },
-      { name: "Utkarsh Tiwari", role: "Executive Mmber", image: "htmtps://res.cloudinary.com/djg8jw0nt/image/upload/v1769103877/IMG-20260121-WA0019_-_Prashant_Sharma_vsbrmx.jpg", linkedin: "#" },
-      { name: "Vivan Sachan", role: "Executive Mmber", image: "https://res.cloudinary.com/djg8jw0nt/image/upload/v1769150408/Snapchat-168442617_-_Vivan_Sachan_hjbgoy.jpg", linkedin: "https://www.linkedin.com/in/vivan-sachan-aaaa11372" },
     ]
   },
 };
@@ -202,34 +180,32 @@ const Team = () => {
           </motion.div>
 
           {/* Tabs for all sections */}
-          <Tabs defaultValue="position-holders" className="w-full">
+          <Tabs defaultValue="chair-person" className="w-full">
             <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-4 mb-12 bg-muted/50">
-              <TabsTrigger value="position-holders" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                Position Holders
+              <TabsTrigger value="chair-person" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                Chairpersons
               </TabsTrigger>
-              <TabsTrigger value="final-year" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                Final Year
+              <TabsTrigger value="2023" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                2023
               </TabsTrigger>
-              <TabsTrigger value="third-year" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                Third Year
+              <TabsTrigger value="2024" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                2024
               </TabsTrigger>
-              <TabsTrigger value="sophomore-year" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                Sophomore Year
+              <TabsTrigger value="2025" className="text-xs md:text-base font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                2025
               </TabsTrigger>
             </TabsList>
 
-            {/* Position Holders Tab */}
-            <TabsContent value="position-holders">
+            {/* chairperson Tab */}
+            <TabsContent value="chair-person">
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                <h2 className="font-display text-3xl font-bold text-center mb-8">
-                  <span className="gradient-text">Position Holders</span>
-                </h2>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                  {positionHolders.map((member, i) => (
+                  {chairperson.map((member, i) => (
                     <TeamCard key={`position-${member.name}`} member={member} index={i} />
                   ))}
                 </div>

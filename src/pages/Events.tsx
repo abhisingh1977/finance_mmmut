@@ -43,7 +43,7 @@ const Events = () => {
                       <div className="flex items-center gap-1.5"><Calendar className="h-4 w-4 text-primary" />{event.date}</div>
                       <div className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-primary" />{event.location}</div>
                     </div>
-                    <Button className="w-full gradient-bg text-white">Register Now <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    {/* <Button className="w-full gradient-bg text-white">Register Now <ArrowRight className="ml-2 h-4 w-4" /></Button> */}
                   </CardContent>
                 </Card>
               </motion.div>

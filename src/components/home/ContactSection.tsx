@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Send, Mail, Phone, MapPin } from "lucide-react";
+import { Send, Mail, Phone, MapPin, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { sendEmail } from "@/lib/emailService";
 
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -14,16 +15,32 @@ export function ContactSection() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you as soon as possible.",
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const result = await sendEmail({
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      subject: formData.get("subject") as string,
+      message: formData.get("message") as string,
+      formType: "Contact",
     });
-    
+
     setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+
+    if (result.success) {
+      toast({
+        title: "Message sent!",
+        description: result.message || "We'll get back to you as soon as possible.",
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Error sending message",
+        description: result.message || "Failed to send message. Please try again.",
+      });
+    }
   };
 
   return (
@@ -44,7 +61,7 @@ export function ContactSection() {
               Contact <span className="gradient-text">Us</span>
             </h2>
             <p className="text-muted-foreground text-lg mb-8">
-              Have questions about joining the club, events, or partnerships? 
+              Have questions about our events, workshops, or sponsorship opportunities? 
               We'd love to hear from you!
             </p>
 
@@ -59,19 +76,15 @@ export function ContactSection() {
                 {
                   icon: Phone,
                   title: "Phone",
-                  value: "+91 99999 99999",
-                  href: "tel:+919999999999",
+                  value: "+91 9719163513",
+                  href: "tel:+919719163513",
                 },
                 {
                   icon: MapPin,
                   title: "Address",
                   value: "MMMUT Campus, Deoria Road, Gorakhpur, UP - 273010",
                   href: "#",
-                  
                 },
-                
-
-                
               ].map((item) => (
                 <motion.a
                   key={item.title}
@@ -161,7 +174,10 @@ export function ContactSection() {
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
-                    "Sending..."
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
                   ) : (
                     <>
                       Send Message

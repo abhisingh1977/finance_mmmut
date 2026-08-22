@@ -159,7 +159,7 @@ export function HeroSection() {
             className="text-muted-foreground max-w-2xl mb-10 text-base md:text-lg leading-relaxed"
           >
             Empowering students with financial literacy, investment strategies, 
-            and leadership skills. Join us on a journey to master the world of finance.
+            and leadership skills to master the world of finance.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -169,9 +169,9 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <Link to="/auth?mode=signup">
+            <Link to="/contact">
               <Button size="lg" className="gradient-bg text-white px-8 group">
-                Join Club
+                Contact Us
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>
